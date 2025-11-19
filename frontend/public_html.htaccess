@@ -1,0 +1,26 @@
+# React Router - Redirecionar todas as rotas para index.html
+# Este ficheiro deve ser colocado em public_html/.htaccess
+
+RewriteEngine On
+
+# Não redirecionar se for um ficheiro existente
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Não redirecionar se for um diretório existente
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Não redirecionar se for um ficheiro PHP
+RewriteCond %{REQUEST_FILENAME} !\.php$
+
+# Não redirecionar rotas da API
+RewriteCond %{REQUEST_URI} !^/api
+
+# Redirecionar tudo para index.html
+RewriteRule ^(.*)$ index.html [L]
+
+# Headers de segurança
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
